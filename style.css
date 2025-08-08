@@ -1,0 +1,125 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Calculator with glassmorphism */
+.calculator {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 20px;
+    width: 320px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    animation: fadeIn 0.5s ease;
+}
+
+/* Title */
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
+    font-size: 26px;
+}
+
+/* Display */
+.display {
+    width: 100%;
+    height: 60px;
+    font-size: 24px;
+    text-align: right;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Buttons base */
+.btn {
+    height: 55px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+/* Button press animation */
+.btn:active {
+    transform: scale(0.9);
+}
+
+/* Hover effects */
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Button colors */
+.number {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.operator {
+    background: rgba(255, 165, 0, 0.8);
+}
+
+.clear {
+    background: rgba(255, 0, 102, 0.8);
+}
+
+.equals {
+    background: rgba(0, 200, 100, 0.8);
+}
+
+/* Active operator highlight */
+.active-operator {
+    background: gold !important;
+    color: black !important;
+    box-shadow: 0 0 10px gold;
+    transform: scale(1.1);
+}
+
+/* Zero button spans 2 columns */
+.zero {
+    grid-column: span 2;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .calculator {
+        width: 280px;
+    }
+    .display {
+        font-size: 20px;
+    }
+}
